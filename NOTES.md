@@ -39,6 +39,9 @@ ACP Example items: `items/acp_<set>_Q<nn>.jpg` — sets `geo_s1`, `geo_s2`, `a2_
 ## District data
 To add a year: in SchoolCity run Item Analysis – All Items with Assessment Level **State** for each test (Grade 6, Grade 8, Algebra I EOC) and save as Excel. Item numbers must match the released test in the IQ Tool. The "DISTRICT STAAR 24-25" reports are a different district test (different item order and count) and cannot be matched to the released items.
 
+## Year at a Glance topic TEKS
+`yag/yag_2627.json` holds the topic TEKS from the 2026-27 YAGs (6th Advanced, 7th Advanced). `python3 yag/add_yag.py index.html` adds a YAG TEKS to every lesson of a topic, as ◇ (kind `Y`), when no lesson in that topic carries it from the TEKS chart or IPC. This fills 7.6C, 7.6D, 7.6F, 7.6G, 7.8B, 7.12A, 7.12B, 7.12C in 7th Advanced and 6.2C, 6.2D in 6th Advanced M1 T4. Coordinator version only.
+
 ## Ground rules
 - Every view stays on the course chosen in the dropdown: run `python3 course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
 - STAAR performance with a TEKS selected shows only that TEKS, then Vertical performance with a Taught in line (lessons by course) under each related standard: run `python3 perf_focus.py index.html` after `course_lock.py`.
