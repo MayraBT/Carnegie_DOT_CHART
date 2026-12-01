@@ -50,3 +50,5 @@ To add a year: in SchoolCity run Item Analysis – All Items with Assessment Lev
 - Fractions in student-facing text are stacked, never with a slash; no vocabulary in parentheses in student-facing text.
 
 Bridge: run `python3 bridge.py index.html carnegie coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Eureka ↗" link that opens the standard in the other tool (new tab, same audience). Carnegie Vertical alignment for Grades 6–8 starts at Grade 3.
+
+Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
