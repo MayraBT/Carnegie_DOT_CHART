@@ -40,6 +40,7 @@ ACP Example items: `items/acp_<set>_Q<nn>.jpg` — sets `geo_s1`, `geo_s2`, `a2_
 To add a year: in SchoolCity run Item Analysis – All Items with Assessment Level **State** for each test (Grade 6, Grade 8, Algebra I EOC) and save as Excel. Item numbers must match the released test in the IQ Tool. The "DISTRICT STAAR 24-25" reports are a different district test (different item order and count) and cannot be matched to the released items.
 
 ## Ground rules
+- Every view stays on the course chosen in the dropdown: run `python3 course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
 - Teaching moves are look-fors and suggestions: not a complete list, not for evaluating teacher instruction or performance.
 - Test every change in a real browser (desktop and phone width) before pushing.
 - Fractions in student-facing text are stacked, never with a slash; no vocabulary in parentheses in student-facing text.
