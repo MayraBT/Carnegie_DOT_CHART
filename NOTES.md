@@ -41,6 +41,7 @@ To add a year: in SchoolCity run Item Analysis – All Items with Assessment Lev
 
 ## Ground rules
 - Every view stays on the course chosen in the dropdown: run `python3 course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
+- STAAR performance with a TEKS selected shows only that TEKS, then Vertical performance with a Taught in line (lessons by course) under each related standard: run `python3 perf_focus.py index.html` after `course_lock.py`.
 - Teaching moves are look-fors and suggestions: not a complete list, not for evaluating teacher instruction or performance.
 - Test every change in a real browser (desktop and phone width) before pushing.
 - Fractions in student-facing text are stacked, never with a slash; no vocabulary in parentheses in student-facing text.
