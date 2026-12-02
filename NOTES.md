@@ -52,3 +52,5 @@ To add a year: in SchoolCity run Item Analysis – All Items with Assessment Lev
 Bridge: run `python3 bridge.py index.html carnegie coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Eureka lookup tool ↗" link that opens the standard in the other tool (new tab, same audience). Carnegie Vertical alignment for Grades 6–8 starts at Grade 3.
 
 Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
+
+**Across grades (By standard):** `python3 ladder.py index.html carnegie` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.

@@ -515,6 +515,21 @@
   .vpi p.vit.none{color:var(--ink-3,#8a93a3)}
   .vit i.dot,.vtl i.dot{margin-right:6px}
   .vpi .vit summary{font-size:12.5px}
+
+  /* ladder: Across grades */
+  ol.ladder li.vgh{display:block;margin:14px 0 2px;padding:6px 10px;background:var(--paper-2,#f2f4f7);border-radius:6px;font-weight:700}
+  ol.ladder li.vgh.cur{background:var(--teal-50,#e6f4f3)}
+  ol.ladder li.vles{display:block;padding:4px 0 8px 12px}
+  ol.ladder li.vles li{display:list-item;grid-template-columns:none;gap:0;padding:2px 0;border:0;margin:0;background:none;font-size:13.5px}
+  ol.ladder li.vles a.tig{display:inline-block}
+  .vlc{margin:4px 0 6px}
+  .vlh{margin:0 0 2px;font-size:13px;color:var(--ink-2,#5b6577);font-weight:600}
+  ul.vll{margin:0;padding-left:4px;list-style:none;font-size:13.5px}
+  ul.vll li{margin:2px 0}
+  ul.vll i.dot{margin-right:6px}
+  ul.vll .lk,.va ul.vll .lt{text-align:left;font-size:13.5px}
+  ul.vll a.tig{margin-left:6px}
+  details.vlmore summary{cursor:pointer;font-size:13px;color:var(--ink-2,#5b6577);margin:2px 0 0 4px}
 </style>
 </head>
 <body>
@@ -739,6 +754,53 @@ function mvRender(code){
 document.querySelectorAll('#mvG button').forEach(b=>b.addEventListener('click',()=>{ const g=b.dataset.g; if(mvG.has(g)){ if(mvG.size>1) mvG.delete(g); } else mvG.add(g); mvSyncG(); mvFilter(); }));
 document.getElementById('mvR').addEventListener('change',mvFilter);
 document.getElementById('mvAl').addEventListener('change',mvFilter);
+/* ladder */
+const tigLinkK=(k,id)=>{ const f=(TIG[k]||{})[id]; if(!f) return ''; const fs=Array.isArray(f)?f:[f]; return fs.map((x,n)=>` <a class="tig" href="https://drive.google.com/file/d/${x}/view" target="_blank" rel="noopener" title="Teacher version of the lesson${fs.length>1?', Day '+(n+1):''} (Google Drive, district sign-in)">TIG${fs.length>1?' Day '+(n+1):''} ↗</a>`).join(''); };
+const LADDER_RANK={F:4,I:3,Y:2,O:1};
+function ladderLessons(codes){
+  /* lessons in this tool that teach any of the codes, grouped by course (identical courses together) */
+  const by=new Map();
+  for(const c of codes) for(const g of vpCourseLessons(c)){
+    const key=g.names.join(' · ');
+    if(!by.has(key)) by.set(key,{names:g.names,ks:g.ks,ls:new Map()});
+    const G=by.get(key);
+    for(const x of g.ls){ const o=G.ls.get(x.L.id); if(!o) G.ls.set(x.L.id,{L:x.L,kind:x.kind,codes:[c]}); else { if((LADDER_RANK[x.kind]||0)>(LADDER_RANK[o.kind]||0)) o.kind=x.kind; if(!o.codes.includes(c)) o.codes.push(c); } }
+  }
+  return [...by.values()].map(G=>({...G,ls:[...G.ls.values()].sort((a,b)=>a.L.m-b.L.m||(a.L.t||0)-(b.L.t||0)||(+a.L.l||0)-(+b.L.l||0))}));
+}
+function ladderLessonsHtml(codes){
+  const G=ladderLessons(codes); if(!G.length) return '';
+  return G.map(g=>{ const here=g.ks.includes(COURSE.key), k=g.ks[0];
+    const row=x=>{ const t=`<i class="dot ${x.kind}"></i>${esc(x.L.title)}`;
+      return `<li>${here?`<button class="lk" data-id="${x.L.id}">${t}</button>`:`<span class="lt">${t}</span>`} <span class="qs">${x.L.id.replace(/\./g,'·')} · ${x.codes.join(', ')}</span>${tigLinkK(k,x.L.id)}</li>`; };
+    const first=g.ls.slice(0,6), rest=g.ls.slice(6);
+    return `<div class="vlc"><p class="vlh">Lessons in ${esc(g.names.join(' · '))}${here?' <span class="qs">(this '+'course'+')</span>':''} · ${g.ls.length}</p><ul class="vll">${first.map(row).join('')}</ul>${rest.length?`<details class="vlmore"><summary>Show ${rest.length} more</summary><ul class="vll">${rest.map(row).join('')}</ul></details>`:''}</div>`; }).join('');
+}
+function renderLadder(code){
+  const g=gradeOf(code);
+  let blocks=SCAF.filter(b=>String(b.src)===g && b.ses.some(s=>s.code===code));
+  if(!blocks.length) blocks=SCAF.filter(b=>b.ses.some(s=>s.code===code));
+  const hs=g==='A'||g==='G'||g==='2A';
+  const gr0=gRank(g), lo=hs?6:3, hi=g==='6'?7:hs?11:8;
+  if(!blocks.length) return `<div class="perf va"><h4>Across grades</h4><p class="notested">${code} is not placed in any cluster of the lead4ward TEKS Scaffold.</p></div>`;
+  let html=`<div class="perf va"><h4>Across grades</h4><p class="note">How ${code} connects to the grades before and after it (lead4ward TEKS Scaffold, Math ${gName(String(blocks[0].src))}), with the lessons that teach each related standard. <b>TIG ↗</b> opens a lesson in a new tab, so you stay in ${esc(COURSE.name)}. ▸ marks lead4ward's starting point for checking understanding.</p>`;
+  for(const b of blocks){
+    html+=`<p class="sum"><b>${esc(b.cluster)}</b> › ${esc(b.sub)}</p><ol class="ladder">`;
+    const grades=[...new Set(b.ses.map(x=>gradeOf(x.code)))].filter(sg=>gRank(sg)>=lo&&gRank(sg)<=hi).sort((a,c)=>gRank(a)-gRank(c));
+    for(const sg of grades){
+      const ses=b.ses.filter(x=>gradeOf(x.code)===sg);
+      const rel=gRank(sg)<gr0?'before':gRank(sg)>gr0?'next':'this grade';
+      html+=`<li class="vgh ${sg===g?'cur':''}"><span class="gname">${gName(sg)}</span> <span class="qs">· ${rel}</span></li>`;
+      for(const x of ses){ const cls=(x.code===code?'me':sg===g?'g6':'');
+        html+=`<li class="${cls}"><span class="c">${x.start?'▸ ':''}${x.code}<span class="ty">${x.type==='R'?'Readiness':x.type==='S'?'Supporting':x.type==='NT'||x.type==='U'?'Not tested':''}</span></span><span class="t">${esc(x.text)}</span></li>`; }
+      const les=ladderLessonsHtml(ses.map(x=>x.code));
+      if(les) html+=`<li class="vles">${les}</li>`;
+    }
+    html+='</ol>';
+  }
+  return html+'</div>';
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('.vles button.lk'); if(b) openLesson(b.dataset.id); });
 </script>
 <script>
 const COURSES = {
@@ -2791,8 +2853,7 @@ function renderDetail(code){
   const P=PERF[code];
   if(P) html+=`<p class="cluster">lead4ward cluster: ${esc(P[0].cluster)} · Reporting Category ${P[0].rc}</p>`;
   html+=renderVocab(code);
-  html+=renderAlign(code);
-  html+=renderAcross(code);
+  html+=renderLadder(code);
   html+=renderPerf(code);
   html+=`<div class="perf"><h4>Performance across grade bands</h4>${vertPerf(code)}</div>`;
   html+='<div class="perf"><h4>Where and when it is taught</h4>';
@@ -3456,14 +3517,13 @@ const HELP=[
    `Plan vocabulary from the standard's <b>Academic vocabulary</b>: teach the "new to this grade" words; activate the "previously introduced" ones in the warm-up.`],
   look:['Teachers can name which part of a partial standard this lesson addresses.','Readiness standards that are only partially covered before STAAR have a reteach or spiral plan.'],
   try:[['les','Open By lesson'],['std','See every lesson for a TEKS']]},
- {id:'vertical',title:'Vertical view',sub:'Follow a standard across courses',who:'Coordinators · vertical teams · PLCs',
-  why:'See how one idea grows from 6th grade through Algebra I: which related standards each course teaches, in which lessons, and when.',
-  steps:[`Open a standard in ${T('By standard')} and scroll to <b>Across courses</b>. The table lists, for each course, the related standards from the same lead4ward scaffold clusters, how many lessons teach them, and when they are first taught.`,
-   `Click <b>Follow … across courses</b> to turn on the vertical lens. An amber bar appears at the top.`,
-   `Switch courses with the buttons at the top, or click <b>Open ↗</b> in the table. Each course opens already filtered to the related standards: the chips, ${T('By lesson')}, ${T('Full grid')}, ${T('STAAR performance')}, and the amber days on the ${T('Calendar')}.`,
-   `Click <b>Clear lens</b> in the amber bar to see the whole course again, or click the selected standard again to clear the standard and the lens together.`],
-  look:['Where a skill is introduced, where it is extended, and where it becomes an Algebra I expectation.','Gaps: a related standard that a course never teaches, or teaches only partially.','Timing: whether the earlier course teaches the foundation before the later course needs it.'],
-  try:[['std','Open a sample standard']]},
+ {id:'vertical',title:'Across grades',sub:'See a standard before and after this course',who:'Teachers · coordinators · vertical teams · PLCs',
+  why:'See how one idea grows from Grade 3 through Algebra I: the related standards in each grade and the lessons that teach them, without leaving your course.',
+  steps:[`Open a standard in ${T('By standard')} and open <b>Across grades</b>.`,
+   `Each grade lists its related standards from the same lead4ward scaffold cluster, then the lessons that teach them, with their dots. Your grade is highlighted.`,
+   `Click <b>TIG ↗</b> to open any lesson in a new tab, for example a Grade 7 lesson to plan an extension, while this page stays where it is.`,
+   `Grades 3–5 link to the Eureka lookup tool. To work in another course, change the menu at the top.`],
+  try:[['std','Open By standard']]},
  {id:'rigor',title:'Rigor of the work',sub:'Compare tasks to how the TEKS is tested',who:'PLCs · coaches · appraisers',
   why:'The released items are the clearest picture of the expected rigor. Put the class task next to them.',
   steps:[`Open the TEKS in ${T('By standard')} and expand its released items.`,
