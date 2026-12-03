@@ -54,3 +54,5 @@ Bridge: run `python3 bridge.py index.html carnegie coord` last. Codes from the o
 Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
 
 **Across grades (By standard):** `python3 ladder.py index.html carnegie` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
+
+**CRA diagrams:** `python3 cra_vis.py index.html g6` (last step) adds, under Concrete / Representational / Abstract in Teaching moves, a diagram drawn in code (SVG, no publisher content), a worked example and a printable student template. Diagram types: `cra/cra_lib.js`; content: `cra/cra_<grade>.js` (Grade 6 TEKS so far, used in 6th Grade Advanced). Fractions are always stacked.
