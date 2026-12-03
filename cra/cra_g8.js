@@ -30,7 +30,7 @@ Object.assign(CRA_VIS,{
 '8.3B':{rep:()=>two(DG.coord({xmin:0,xmax:8,ymin:0,ymax:6,cell:28,polys:[{pts:[[1,1],[3,1],[3,2],[1,2]]},{pts:[[2,2],[6,2],[6,4],[2,4]],f:'#fde9b0',op:.6}]}),DG.table({head:['Attribute','Same?'],rows:[['angles','same'],['side lengths','× 2'],['perimeter','× 2'],['area','× 4'],['orientation','same']],cw:[120,90]})),
   cap:'A rectangle and its dilation by 2 from the origin.',les:'auto',
   work:`<p>Angles and orientation stay the same.</p><p>Side lengths and perimeter double. Area is multiplied by 2² = 4.</p>`,
-  tpl:T('Compare a Shape and Its Dilation',['Draw the figure and its dilation.','Fill in the compare/contrast chart.','Color what stays the same and what changes.'],()=>B.plane(false)+B.table(['Attribute','Same or changed'],5,[320,320]),1)},
+  tpl:T('Compare a Shape and Its Dilation',['Draw the figure and its dilation.','Fill in the compare-and-contrast chart.','Color what stays the same and what changes.'],()=>B.plane(false)+B.table(['Attribute','Same or changed'],5,[320,320]),1)},
 '8.3C':{rep:()=>two(DG.coord({xmin:0,xmax:9,ymin:0,ymax:7,cell:26,lines:[{pts:[[0,0],[8,2]],c:'#9aa3b2'},{pts:[[0,0],[4,6]],c:'#9aa3b2'},{pts:[[0,0],[8,6]],c:'#9aa3b2'}],polys:[{pts:[[4,1],[2,3],[4,3]]},{pts:[[8,2],[4,6],[8,6]],f:'#fde9b0',op:.6}]}),DG.table({head:['Pre-image','Image (× 2)'],rows:[['(4, 1)','(8, 2)'],['(2, 3)','(4, 6)'],['(4, 3)','(8, 6)']],cw:[110,120]})),
   cap:'Rays from the origin through each vertex. Each coordinate is multiplied by 2.',les:'auto',
   work:`<p class="weq">(x, y) → (2x, 2y)</p><p>With k = ${sf(1,2)}, (x, y) → (${sf(1,2)}x, ${sf(1,2)}y) and the figure shrinks.</p>`,
