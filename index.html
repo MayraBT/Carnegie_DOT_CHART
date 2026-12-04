@@ -823,7 +823,7 @@ function renderLadder(code){
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('.vles button.lk'); if(b) openLesson(b.dataset.id); });
 /* cra-vis v2 */
-const CRA_VIS={};
+const CRA_VIS={},CRA_VOC={};
 /* ---------- CRA diagram library: reusable diagram types drawn as SVG ----------
    Every diagram is built from these types with a standard's own numbers. Fractions are always stacked.
    A label can be a string/number or a fraction [n,d]. */
@@ -1501,6 +1501,62 @@ Object.assign(CRA_VIS,{
 });
 })();
 
+/* key vocabulary, Grade 6 */
+Object.assign(CRA_VOC,{
+'6.2A':['whole number','integer','rational number','Venn diagram','subset'],
+'6.2B':['opposite','absolute value','distance from zero','integer'],
+'6.2C':['number line','integer','rational number','compare','order'],
+'6.2D':['rational number','order','least to greatest','equivalent form'],
+'6.2E':['fraction notation','numerator','denominator','quotient','division'],
+'6.3A':['reciprocal','divisor','quotient','equivalent value'],
+'6.3B':['increase','decrease','multiply by a fraction','greater than one','less than one'],
+'6.3C':['integer','zero pair','counter','standardized algorithm'],
+'6.3D':['integer','sum','difference','product','quotient','sign'],
+'6.3E':['rational number','reciprocal','product','quotient','fluently'],
+'6.4A':['additive relationship','multiplicative relationship','rule','table','graph'],
+'6.4B':['ratio','rate','ratio table','scale factor','prediction'],
+'6.4C':['ratio','multiplicative comparison','times as many','same attribute'],
+'6.4D':['rate','unit rate','quotient','different attributes'],
+'6.4E':['ratio','percent','fraction','decimal','part to whole'],
+'6.4F':['benchmark percent','10-by-10 grid','strip diagram','number line'],
+'6.4G':['equivalent form','fraction','decimal','percent'],
+'6.4H':['convert','unit rate','proportion','measurement system'],
+'6.5A':['scale factor','ratio table','graph','proportion'],
+'6.5B':['percent','part','whole','percent bar'],
+'6.5C':['equivalent','fraction','decimal','percent','same whole'],
+'6.6A':['independent quantity','dependent quantity','table','graph'],
+'6.6B':['equation','independent quantity','dependent quantity','constant'],
+'6.6C':['verbal description','table','graph','equation','y = kx'],
+'6.7A':['prime factorization','exponent','base','order of operations','factor tree'],
+'6.7B':['expression','equation','equal sign','variable'],
+'6.7C':['equivalent expressions','algebra tiles','like terms','substitute'],
+'6.7D':['inverse property','identity property','commutative property','associative property','distributive property'],
+'6.8A':['angle sum','side length','angle measure','triangle inequality'],
+'6.8B':['decompose','rearrange','base','height','area formula'],
+'6.8C':['area','volume','base','height','right rectangular prism'],
+'6.8D':['area','volume','trapezoid','parallelogram','formula'],
+'6.9A':['equation','inequality','variable','constraint'],
+'6.9B':['solution','number line','open circle','closed circle'],
+'6.9C':['equation','inequality','real-world problem','variable'],
+'6.10A':['solve','inverse operation','equation','inequality','model'],
+'6.10B':['substitute','solution','true','false'],
+'6.11A':['coordinate plane','quadrant','ordered pair','x-coordinate','y-coordinate'],
+'6.12A':['dot plot','stem-and-leaf plot','histogram','box plot'],
+'6.12B':['center','spread','shape','distribution','symmetric','skewed'],
+'6.12C':['mean','median','range','interquartile range (IQR)','quartile'],
+'6.12D':['categorical data','mode','relative frequency','percent bar graph'],
+'6.13A':['dot plot','histogram','box plot','interpret'],
+'6.13B':['variability','statistical question','data'],
+'6.14A':['checking account','debit card','fee','financial institution'],
+'6.14B':['debit card','credit card','borrow','interest'],
+'6.14C':['check register','deposit','withdrawal','transfer','balance'],
+'6.14D':['credit history','credit score','borrower','lender'],
+'6.14E':['credit report','payment history','debt'],
+'6.14F':['credit report','borrower','lender','interest rate'],
+'6.14G':['savings','grant','scholarship','student loan','work-study'],
+'6.14H':['annual salary','post-secondary education','lifetime income','occupation'],
+});
+
 /* ---------- CRA content: Grade 7 TEKS (Carnegie: 6th Grade Advanced and 7th Advanced) ----------
    les: a lesson id, or 'auto' (the first lesson in the selected course that fully covers the standard) */
 (()=>{
@@ -1683,6 +1739,53 @@ Object.assign(CRA_VIS,{
   tpl:T('Compare Incentives',['Calculate the final price for each incentive.','Draw a percent bar model for each discount.','Choose the best deal and explain.'],()=>B.table(['Incentive','Calculation','Final price'],5)+B.tapes(1),1)}
 });
 })();
+
+/* key vocabulary, Grade 7 */
+Object.assign(CRA_VOC,{
+'7.2A':['rational number','integer','whole number','natural number','subset'],
+'7.3A':['rational number','sum','difference','product','quotient'],
+'7.3B':['rational number','operation','context','reasonable'],
+'7.4A':['constant rate of change','d = rt','table','graph','equation'],
+'7.4B':['rate','unit rate','per','quotient'],
+'7.4C':['constant of proportionality','proportional','y = kx','unit rate'],
+'7.4D':['percent increase','percent decrease','sales tax','discount','markup'],
+'7.4E':['convert','measurement system','proportion','unit rate'],
+'7.5A':['similar figures','corresponding sides','corresponding angles','scale factor'],
+'7.5B':['pi (π)','circumference','diameter','ratio'],
+'7.5C':['scale drawing','scale','scale factor','proportion'],
+'7.6A':['sample space','outcome','tree diagram','compound event'],
+'7.6B':['simulation','simple event','compound event','trial'],
+'7.6C':['experimental probability','prediction','trial','frequency'],
+'7.6D':['theoretical probability','favorable outcome','prediction','compound event'],
+'7.6E':['complement','probability','simple event','sum of 1'],
+'7.6F':['random sample','population','inference'],
+'7.6G':['bar graph','dot plot','circle graph','part to whole','part to part'],
+'7.6H':['qualitative prediction','quantitative prediction','experiment','compare'],
+'7.6I':['experimental probability','theoretical probability','sample space','compound event'],
+'7.7A':['linear relationship','slope','y-intercept','y = mx + b'],
+'7.8A':['volume','rectangular prism','rectangular pyramid','congruent bases','one third'],
+'7.8B':['volume','triangular prism','triangular pyramid','congruent bases','height'],
+'7.8C':['circumference','area','radius','diameter','pi (π)'],
+'7.9A':['volume','prism','pyramid','base area','height'],
+'7.9B':['circumference','area','radius','diameter','pi (π)'],
+'7.9C':['composite figure','semicircle','quarter circle','decompose'],
+'7.9D':['net','lateral surface area','total surface area','face','base'],
+'7.10A':['two-step equation','two-step inequality','variable','constraint'],
+'7.10B':['solution set','number line','open circle','closed circle'],
+'7.10C':['two-step equation','inequality','real-world problem'],
+'7.11A':['two-step equation','inverse operation','algebra tiles','inequality'],
+'7.11B':['substitute','solution','true','false'],
+'7.11C':['angle sum','supplementary','complementary','vertical angles'],
+'7.12A':['dot plot','box plot','center','spread','shape'],
+'7.12B':['random sample','population','inference','proportion'],
+'7.12C':['population','random sample','comparative inference','variability'],
+'7.13A':['sales tax','income tax','tax rate','wages'],
+'7.13B':['personal budget','category','percent of total','income'],
+'7.13C':['asset','liability','net worth','net worth statement'],
+'7.13D':['family budget estimator','household budget','hourly wage','basic needs'],
+'7.13E':['simple interest','compound interest','principal','interest rate'],
+'7.13F':['sale','rebate','coupon','incentive'],
+});
 
 /* ---------- CRA content: Grade 8 TEKS (Carnegie: Grade 8, Algebra I · MS) ----------
    les:'auto' names the first lesson in the selected course that teaches the standard */
@@ -1875,6 +1978,55 @@ Object.assign(CRA_VIS,{
   tpl:T('College Savings Plan',['Estimate costs for each type of college.','Subtract the family contribution.','Make a monthly savings table.'],()=>B.table(['Cost','2-year','4-year'],5)+B.table(['Month','Saved','Total'],4),1)}
 });
 })();
+
+/* key vocabulary, Grade 8 */
+Object.assign(CRA_VOC,{
+'8.2A':['real number','rational number','irrational number','integer','subset'],
+'8.2B':['irrational number','square root','perfect square','approximate'],
+'8.2C':['scientific notation','standard notation','power of 10','exponent'],
+'8.2D':['real number','order','square root','scientific notation'],
+'8.3A':['similar','corresponding sides','proportional','dilation'],
+'8.3B':['dilation','pre-image','image','scale factor','congruent angles'],
+'8.3C':['dilation','scale factor','origin','(kx, ky)'],
+'8.4A':['slope','similar triangles','change in y','change in x','rise over run'],
+'8.4B':['proportional relationship','unit rate','slope','origin'],
+'8.4C':['rate of change','slope','y-intercept','initial value'],
+'8.5A':['proportional','y = kx','constant of proportionality','origin'],
+'8.5B':['non-proportional','y = mx + b','slope','y-intercept'],
+'8.5C':['bivariate data','linear','non-linear','scatterplot'],
+'8.5D':['trend line','scatterplot','prediction','linear association'],
+'8.5E':['direct variation','constant of variation','y = kx','proportional'],
+'8.5F':['proportional','non-proportional','y-intercept','origin'],
+'8.5G':['function','input','output','mapping','ordered pair'],
+'8.5H':['proportional function','non-proportional function','y = kx','y = mx + b'],
+'8.5I':['slope','y-intercept','y = mx + b','rate of change'],
+'8.6A':['cylinder','volume','base area (B)','height','V = Bh'],
+'8.6B':['cylinder','cone','one third','congruent bases','volume'],
+'8.6C':['Pythagorean theorem','hypotenuse','leg','right triangle'],
+'8.7A':['volume','cylinder','cone','sphere','radius'],
+'8.7B':['lateral surface area','total surface area','net','prism','cylinder'],
+'8.7C':['Pythagorean theorem','converse','hypotenuse','leg'],
+'8.7D':['distance','coordinate plane','Pythagorean theorem','right triangle'],
+'8.8A':['variables on both sides','equation','inequality','rational coefficient'],
+'8.8B':['equation','inequality','variables on both sides','real-world problem'],
+'8.8C':['variables on both sides','inverse operation','distributive property','solution'],
+'8.8D':['angle sum','exterior angle','parallel lines','transversal','similar triangles'],
+'8.9A':['system of equations','intersection','solution','graph'],
+'8.10A':['translation','reflection','rotation','dilation','orientation','congruence'],
+'8.10B':['congruent','rigid transformation','dilation','preserve'],
+'8.10C':['translation','reflection','rotation','algebraic rule','coordinate plane'],
+'8.10D':['dilation','scale factor','perimeter','area','squared'],
+'8.11A':['scatterplot','linear association','non-linear association','no association'],
+'8.11B':['mean absolute deviation (MAD)','mean','distance from the mean','variability'],
+'8.11C':['random sample','population','representative','simulation'],
+'8.12A':['interest rate','loan length','cost of credit','principal'],
+'8.12B':['total cost','loan','credit card','interest rate','payment'],
+'8.12C':['invest','compound growth','retirement','college savings'],
+'8.12D':['simple interest','compound interest','principal','interest rate'],
+'8.12E':['payment method','cash','check','credit card','debit card'],
+'8.12F':['financially responsible','benefit','budget','debt'],
+'8.12G':['college cost','family contribution','savings plan','periodic deposit'],
+});
 
 /* ---------- CRA content: Algebra I TEKS (Carnegie: Algebra I · MS, HS, HS Advanced) ----------
    les:'auto' names the first lesson in the selected course that teaches the standard */
@@ -2087,6 +2239,59 @@ Object.assign(CRA_VIS,{
 });
 })();
 
+/* key vocabulary, Algebra I */
+Object.assign(CRA_VOC,{
+'A.2A':['domain','range','linear function','reasonable values','inequality'],
+'A.2B':['slope-intercept form','standard form','point-slope form','slope'],
+'A.2C':['linear equation','table of values','slope','y-intercept'],
+'A.2D':['direct variation','constant of variation','y = kx','proportional'],
+'A.2E':['parallel lines','same slope','point-slope form','y-intercept'],
+'A.2F':['perpendicular lines','opposite reciprocal','slope','point-slope form'],
+'A.2G':['horizontal line','vertical line','zero slope','undefined slope'],
+'A.2H':['linear inequality','boundary line','solution region','test point'],
+'A.2I':['system of equations','solution','intersection','constraint'],
+'A.3A':['slope','rate of change','rise','run','slope formula'],
+'A.3B':['rate of change','slope','change in y','change in x','units'],
+'A.3C':['x-intercept','y-intercept','zero','slope'],
+'A.3D':['linear inequality','boundary line','dashed line','solid line','shaded region'],
+'A.3E':['parent function','vertical stretch','compression','translation','reflection'],
+'A.3F':['system of equations','intersection','one solution','no solution','infinitely many solutions'],
+'A.3G':['estimate','intersection','system of equations','solution'],
+'A.3H':['system of inequalities','overlapping region','boundary line','solution set'],
+'A.4A':['correlation coefficient (r)','strength','direction','linear association'],
+'A.4B':['association','correlation','causation'],
+'A.4C':['line of best fit','linear regression','prediction','residual'],
+'A.5A':['linear equation','distributive property','variables on both sides','inverse operation'],
+'A.5B':['linear inequality','distributive property','reverse the inequality','solution set'],
+'A.5C':['substitution','elimination','system of equations','solution'],
+'A.6A':['domain','range','quadratic function','vertex','inequality'],
+'A.6B':['vertex form','standard form','vertex','a-value'],
+'A.6C':['zeros','roots','factored form','x-intercepts'],
+'A.7A':['vertex','axis of symmetry','x-intercept','y-intercept','maximum','minimum'],
+'A.7B':['linear factor','zero','root','x-intercept'],
+'A.7C':['parent function','vertical stretch','compression','translation','reflection'],
+'A.8A':['factoring','square root','completing the square','quadratic formula'],
+'A.8B':['quadratic regression','prediction','curve of best fit'],
+'A.9A':['exponential function','domain','range','asymptote'],
+'A.9B':['initial value (a)','growth factor (b)','decay factor','percent rate'],
+'A.9C':['exponential function','initial value','growth factor','decay factor'],
+'A.9D':['exponential growth','exponential decay','y-intercept','asymptote'],
+'A.9E':['exponential regression','prediction','curve of best fit'],
+'A.10A':['polynomial','like terms','degree','coefficient'],
+'A.10B':['polynomial','distributive property','area model','binomial'],
+'A.10C':['polynomial division','quotient','divisor','area model'],
+'A.10D':['equivalent expressions','distributive property','factor','expand'],
+'A.10E':['trinomial','factor','perfect square trinomial','greatest common factor'],
+'A.10F':['difference of two squares','binomial','perfect square','factor'],
+'A.11A':['radical','square root','perfect square factor','simplest form'],
+'A.11B':['exponent','product of powers','quotient of powers','power of a power','rational exponent'],
+'A.12A':['function','relation','input','output','vertical line test'],
+'A.12B':['function notation','evaluate','input','output','domain'],
+'A.12C':['arithmetic sequence','geometric sequence','recursive','common difference','common ratio'],
+'A.12D':['nth term','arithmetic sequence','geometric sequence','explicit formula'],
+'A.12E':['literal equation','formula','solve for a variable','inverse operation'],
+});
+
 /* ---------- CRA content: Geometry TEKS (Carnegie: Geometry, Geometry Advanced) ----------
    les:'auto' names the first lesson in the selected course that teaches the standard */
 (()=>{
@@ -2276,6 +2481,52 @@ Object.assign(CRA_VIS,{
   tpl:T('Independence',['Organize the data in a two-way table.','Compute the conditional and overall percentages.','Decide whether the events are independent.'],()=>B.table(['','Yes','No','Conditional %'],4),3)}
 });
 })();
+
+/* key vocabulary, Geometry */
+Object.assign(CRA_VOC,{
+'G.2A':['directed line segment','partition','ratio','coordinates'],
+'G.2B':['distance formula','slope formula','midpoint formula','congruent segments'],
+'G.2C':['parallel lines','perpendicular lines','opposite reciprocal','point-slope form'],
+'G.3A':['transformation','coordinate notation','pre-image','image'],
+'G.3B':['composition','rigid transformation','non-rigid transformation','image','pre-image'],
+'G.3C':['sequence of transformations','translation','reflection','rotation'],
+'G.3D':['reflectional symmetry','rotational symmetry','line of symmetry','angle of rotation'],
+'G.4A':['undefined term','definition','postulate','conjecture','theorem'],
+'G.4B':['conditional statement','converse','inverse','contrapositive','biconditional'],
+'G.4C':['conjecture','counterexample','false'],
+'G.4D':['Euclidean geometry','spherical geometry','great circle','angle sum'],
+'G.5A':['conjecture','transversal','alternate interior angles','corresponding angles'],
+'G.5B':['construction','compass','straightedge','bisector','perpendicular bisector'],
+'G.5C':['construction','angle bisector','perpendicular bisector','conjecture'],
+'G.5D':['Triangle Inequality theorem','side length','sum of two sides'],
+'G.6A':['vertical angles','transversal','alternate interior angles','same-side interior angles','theorem'],
+'G.6B':['congruent triangles','SAS','ASA','SSS','AAS','HL'],
+'G.6C':['congruence','rigid transformation','corresponding parts'],
+'G.6D':['interior angle sum','base angles','isosceles triangle','midsegment','median'],
+'G.6E':['parallelogram','rectangle','rhombus','diagonals','opposite sides'],
+'G.7A':['similarity','dilation','scale factor','proportional sides','congruent angles'],
+'G.7B':['Angle-Angle (AA) similarity','similar triangles','corresponding sides','proportion'],
+'G.8A':['Triangle Proportionality theorem','parallel segment','similar triangles','proportion'],
+'G.8B':['altitude','hypotenuse','geometric mean','similar right triangles'],
+'G.9A':['sine','cosine','tangent','opposite side','adjacent side'],
+'G.9B':['45°-45°-90° triangle','30°-60°-90° triangle','hypotenuse','leg','radical'],
+'G.10A':['cross-section','solid of revolution','prism','cylinder','cone'],
+'G.10B':['dimensional change','scale factor','perimeter','area','volume'],
+'G.11A':['regular polygon','apothem','perimeter','area'],
+'G.11B':['composite figure','kite','sector','decompose'],
+'G.11C':['lateral surface area','total surface area','slant height','net'],
+'G.11D':['volume','prism','pyramid','cylinder','cone','sphere'],
+'G.12A':['radius','chord','tangent','secant','inscribed angle'],
+'G.12B':['arc length','central angle','circumference','proportion'],
+'G.12C':['sector','sector area','central angle','proportion'],
+'G.12D':['radian','arc length','radius','central angle'],
+'G.12E':['center','radius','equation of a circle','distance formula'],
+'G.13A':['permutation','combination','factorial','order matters'],
+'G.13B':['geometric probability','area','favorable region','total region'],
+'G.13C':['independent events','dependent events','with replacement','without replacement'],
+'G.13D':['conditional probability','given','two-way table','P(B | A)'],
+'G.13E':['independent events','P(A and B)','conditional probability'],
+});
 
 /* ---------- CRA content: Algebra II TEKS (Carnegie: Algebra II, Algebra II Advanced) ----------
    les:'auto' names the first lesson in the selected course that teaches the standard */
@@ -2487,6 +2738,58 @@ Object.assign(CRA_VIS,{
 });
 })();
 
+/* key vocabulary, Algebra II */
+Object.assign(CRA_VOC,{
+'2A.2A':['parent function','square root function','cube root function','logarithmic function','absolute value function'],
+'2A.2B':['inverse function','f⁻¹(x)','swap x and y','reflection over y = x'],
+'2A.2C':['inverse','domain restriction','logarithm','exponential function'],
+'2A.2D':['composition','f(g(x))','inverse','domain restriction'],
+'2A.3A':['system of equations','three variables','linear equation','quadratic equation'],
+'2A.3B':['Gaussian elimination','matrix','substitution','ordered triple'],
+'2A.3C':['linear-quadratic system','substitution','intersection','solution'],
+'2A.3D':['reasonable solution','intersection','context','system'],
+'2A.3E':['system of inequalities','constraint','boundary line','variable'],
+'2A.3F':['system of inequalities','feasible region','boundary line','shading'],
+'2A.3G':['solution set','feasible region','test point','vertex'],
+'2A.4A':['quadratic function','three points','system of equations','standard form'],
+'2A.4B':['parabola','focus','directrix','vertex','axis of symmetry'],
+'2A.4C':['square root function','transformation','stretch','shift','reflection'],
+'2A.4D':['vertex form','completing the square','vertex','standard form'],
+'2A.4E':['quadratic regression','square root model','table of data','technology'],
+'2A.4F':['quadratic equation','square root equation','solve','check'],
+'2A.4G':['extraneous solution','square root equation','check','squaring both sides'],
+'2A.4H':['quadratic inequality','critical value','interval','test point'],
+'2A.5A':['exponential function','logarithmic function','asymptote','transformation','base'],
+'2A.5B':['exponential model','logarithmic model','base e','growth','decay'],
+'2A.5C':['logarithm','exponential form','logarithmic form','base'],
+'2A.5D':['exponential equation','logarithm','solve','base'],
+'2A.5E':['logarithmic equation','domain','reasonable solution','extraneous solution'],
+'2A.6A':['cubic function','cube root function','transformation','stretch','shift'],
+'2A.6B':['cube root equation','cube both sides','real root'],
+'2A.6C':['absolute value function','vertex','transformation','reflection'],
+'2A.6D':['absolute value equation','distance','context','two cases'],
+'2A.6E':['absolute value equation','two cases','solution','check'],
+'2A.6F':['absolute value inequality','compound inequality','and','or'],
+'2A.6G':['rational function','vertical asymptote','horizontal asymptote','transformation'],
+'2A.6H':['rational equation','rate','work problem','model'],
+'2A.6I':['rational equation','least common denominator','extraneous solution','check'],
+'2A.6J':['rational equation','reasonable solution','domain restriction','extraneous solution'],
+'2A.6K':['rational function','asymptote','domain','range','restriction'],
+'2A.6L':['inverse variation','constant of variation','xy = k'],
+'2A.7A':['complex number','imaginary unit (i)','real part','imaginary part','i² = −1'],
+'2A.7B':['polynomial','like terms','degree','distributive property'],
+'2A.7C':['polynomial division','synthetic division','quotient','remainder'],
+'2A.7D':['linear factor','rational root','zero','factor theorem'],
+'2A.7E':['factor','sum of cubes','difference of cubes','grouping'],
+'2A.7F':['rational expression','common denominator','simplify','restriction'],
+'2A.7G':['radical expression','index','rational exponent','simplify'],
+'2A.7H':['rational exponent','radical','solve','raise both sides'],
+'2A.7I':['interval notation','set notation','inequality','domain','range'],
+'2A.8A':['linear model','quadratic model','exponential model','first differences','common ratio'],
+'2A.8B':['regression','linear regression','quadratic regression','exponential regression'],
+'2A.8C':['prediction','model','interpolation','extrapolation'],
+});
+
 /* ---------- CRA engine: draws the diagram, worked example and template for a standard ---------- */
 function craVis(code){
   const v=CRA_VIS[code]; if(!v) return '';
@@ -2537,6 +2840,8 @@ function craExemplarHtml(code){
 function craAnchorHtml(code){
   const v=CRA_VIS[code]; if(!v||!v.tpl) return ''; const t=v.tpl; let rep=''; try{ rep=v.rep(); }catch(e){ return ''; }
   const m=(typeof MOVES_IDX!=='undefined'&&MOVES_IDX.get(code))||{}; const es=typeof ES_ST!=='undefined'?ES_ST:null;
+  const voc=(typeof CRA_VOC!=='undefined'&&CRA_VOC[code])||[];
+  const kw=voc.length?`<div class="kw"><b>Key words</b>${voc.map(x=>{const [e,sp]=x.split('|');return `<span>${esc(e)}${sp?` <i lang="es">${esc(sp)}</i>`:''}</span>`;}).join('')}</div>`:'';
   const stems=(m.stems||[]).slice(0,3).map(x=>`<li>${esc(x)}${es&&es[x]?`<span class="es" lang="es">${esc(es[x])}</span>`:''}</li>`).join('');
   const css=`@page{size:letter landscape;margin:0.4in}*{box-sizing:border-box}body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;margin:0}
     .pg{border:3px solid #1f3a5f;border-radius:14px;padding:14px 18px;height:7.6in;width:10.15in;display:flex;flex-direction:column}
@@ -2556,9 +2861,10 @@ function craAnchorHtml(code){
     .talk{--c:#2f7d32}.talk ul{margin:0;padding-left:20px}.talk li{margin:3px 0}.es{display:block;color:#555;font-style:italic;font-size:.87em}
     .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
     table{border-collapse:collapse}
+    .kw{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;margin:-4px 0 10px}.kw b{font:400 20px 'Patrick Hand','Segoe Print',cursive;color:#b5462a;margin-right:4px}.kw span{border:1.5px solid #b5462a;border-radius:999px;padding:1px 10px;font-size:13.5px;font-weight:600}.kw i{font-weight:400;color:#555}
     .wide .grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wide .model{--mh:3.4in}.wide .side{flex-direction:row}.wide .side .box{flex:1 1 0}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title)} · Anchor chart</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"><style>${css}</style></head><body><div class="pg">
-    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}
+    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}${kw}
     <div class="grid"><section class="box model"><h2>Model it</h2><div class="fig">${rep}</div><p>${v.cap}</p></section>
       <div class="side"><section class="box steps"><h2>Steps</h2><ol>${t.steps.map(x=>x.replace(/ below\b/g,'').replace(/ Write the unit fraction you used on the blank to the left of each line\./,'')).map(x=>`<li>${x}</li>`).join('')}</ol></section>
         <section class="box ex"><h2>Example</h2>${v.work}</section>
