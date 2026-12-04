@@ -66,3 +66,7 @@ Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `
 `smc/smc_data.json` holds district-level SMC item results (SchoolCity item analysis, as annotated in the department's SMC folder): per course, per administration, each item's TEKS, % correct and the most-chosen wrong answers with their likely reasons. No item content is stored; each administration links to its annotated PDF on Drive (district sign-in). By standard shows them in **District SMC results**, after STAAR performance.
 
 To add SMC2: export each annotated PDF to text (`pdftotext -layout`), add its file and Drive id to `FORMS` in `smc/make_smc_data.py` with admin `SMC2`, run it, then `python3 smc/smc_vis.py index.html smc/smc_data.json` (re-runnable; it replaces its own block). Run it again after any rebuild from a base file.
+
+## Internal label
+
+`python3 internal_label.py index.html` adds the "Internal · Mathematics Department" strip above the header and "Internal ·" to the browser tab title. Run it after any rebuild from a base file (safe to run twice). Never run it on the teacher tools.
