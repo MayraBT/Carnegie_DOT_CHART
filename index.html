@@ -547,7 +547,7 @@
   .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 1px;font-size:.9em}
   .sfr span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
   .tplbtn{margin-top:4px;font:inherit;font-size:14px;border:1.5px solid var(--navy,#1f3a5f);color:var(--navy,#1f3a5f);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-  .tplrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.tplrow .tplbtn{margin-top:0}.tplbtn.ex{border-style:dashed}
+  .tplrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.tplrow .tplbtn{margin-top:0}.tplbtn.ex{border-style:dashed}.tplbtn.an{background:var(--teal-tint,#e6f3f3);border-color:var(--teal-deep,#0f6466);color:var(--teal-deep,#0f6466)}
   .cra:has(+ .cravis){border-radius:10px 10px 0 0}
   @media (max-width:820px){.cravis{grid-template-columns:1fr}.cravis>*+*{border-left:0;border-top:1px solid var(--line)}}
   @media print{.tplbtn{display:none}.cravis{grid-template-columns:3fr 2fr!important;break-inside:avoid}}
@@ -2499,7 +2499,7 @@ function craVis(code){
   return `<div class="cravis">
     <figure class="crfig"><b class="crh"><span>R</span>What it looks like</b>${rep}<figcaption>${v.cap}${les}</figcaption></figure>
     <div class="crwork"><b class="crh"><span>A</span>Worked example</b>${v.work}
-      ${v.tpl?`<div class="tplrow"><button class="tplbtn" data-tpl="${code}">Print student template</button><button class="tplbtn ex" data-ex="${code}">Print exemplar</button></div>`:''}</div>
+      ${v.tpl?`<div class="tplrow"><button class="tplbtn" data-tpl="${code}">Print student template</button><button class="tplbtn ex" data-ex="${code}">Print exemplar</button><button class="tplbtn an" data-an="${code}">Print anchor chart</button></div>`:''}</div>
   </div>`;
 }
 function craTemplateHtml(code){
@@ -2533,6 +2533,43 @@ function craExemplarHtml(code){
     <p><b>My work:</b></p><div class="hand">${v.work}</div>
     <p class="ft">${code} · TEKS Lookup exemplar: one possible completed student page</p></body></html>`;
 }
+/* anchor chart: one landscape page per standard, a model to build with the class */
+function craAnchorHtml(code){
+  const v=CRA_VIS[code]; if(!v||!v.tpl) return ''; const t=v.tpl; let rep=''; try{ rep=v.rep(); }catch(e){ return ''; }
+  const m=(typeof MOVES_IDX!=='undefined'&&MOVES_IDX.get(code))||{}; const es=typeof ES_ST!=='undefined'?ES_ST:null;
+  const stems=(m.stems||[]).slice(0,3).map(x=>`<li>${esc(x)}${es&&es[x]?`<span class="es" lang="es">${esc(es[x])}</span>`:''}</li>`).join('');
+  const css=`@page{size:letter landscape;margin:0.4in}*{box-sizing:border-box}body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;margin:0}
+    .pg{border:3px solid #1f3a5f;border-radius:14px;padding:14px 18px;height:7.6in;width:10.15in;display:flex;flex-direction:column}
+    header{display:flex;align-items:baseline;gap:14px;border-bottom:3px dashed #e07a2e;padding-bottom:8px;margin-bottom:12px}
+    h1{font:700 34px/1.1 'Patrick Hand','Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive;color:#1f3a5f;margin:0;flex:1;font-size:38px}
+    .code{font-weight:700;font-size:15px;color:#fff;background:#1f3a5f;border-radius:6px;padding:3px 9px;white-space:nowrap}
+    .teks{font-size:12.5px;color:#444;margin:-6px 0 10px}
+    .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1;min-height:0}
+    .box{border:2px solid var(--c);border-radius:12px;padding:10px 12px;position:relative;min-height:0;overflow:hidden}
+    .box h2{font:400 23px 'Patrick Hand','Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive;color:var(--c);margin:0 0 6px}
+    .model{--c:#0f7c80;display:flex;flex-direction:column}.model .fig{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px}.model svg{width:100%!important;height:auto!important;max-height:var(--mh,4.9in);display:block;margin:0 auto}.model svg+svg,.model .duo svg{max-height:calc(var(--mh,4.9in)/2)}.model .duo svg{width:auto!important;max-width:48%}
+    .duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
+    .model p{font-size:13.5px;margin:auto 0 0;color:#333}
+    .side{display:flex;flex-direction:column;gap:12px;min-height:0}
+    .steps{--c:#e07a2e}.steps ol{margin:0;padding-left:22px}.steps li{margin:3px 0}
+    .ex{--c:#7a4fb0}.ex p{margin:0 0 4px}.ex .weq{font-size:1.25em;font-weight:600}
+    .talk{--c:#2f7d32}.talk ul{margin:0;padding-left:20px}.talk li{margin:3px 0}.es{display:block;color:#555;font-style:italic;font-size:.87em}
+    .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+    table{border-collapse:collapse}
+    .wide .grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wide .model{--mh:3.4in}.wide .side{flex-direction:row}.wide .side .box{flex:1 1 0}`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title)} · Anchor chart</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"><style>${css}</style></head><body><div class="pg">
+    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}
+    <div class="grid"><section class="box model"><h2>Model it</h2><div class="fig">${rep}</div><p>${v.cap}</p></section>
+      <div class="side"><section class="box steps"><h2>Steps</h2><ol>${t.steps.map(x=>x.replace(/ below\b/g,'').replace(/ Write the unit fraction you used on the blank to the left of each line\./,'')).map(x=>`<li>${x}</li>`).join('')}</ol></section>
+        <section class="box ex"><h2>Example</h2>${v.work}</section>
+        ${stems?`<section class="box talk"><h2>Talk about it</h2><ul>${stems}</ul></section>`:''}</div></div>
+  </div><script>(function(){const ov=e=>e.scrollHeight>e.clientHeight+1;
+function run(pg,side,mo){side.style.fontSize='';mo.style.removeProperty('--mh');let f=15;while((ov(pg)||[...side.querySelectorAll('.box')].some(ov))&&f>10){f-=.5;side.style.fontSize=f+'px';}let h=pg.classList.contains('wide')?3.4:4.9;while((ov(mo)||ov(pg))&&h>2){h-=.2;mo.style.setProperty('--mh',h+'in');}return f;}
+function fit(){const pg=document.querySelector('.pg'),side=document.querySelector('.side'),mo=document.querySelector('.model'),fig=mo.querySelector('.fig');
+ if(!pg.dataset.lay){pg.dataset.lay=1;pg.classList.remove('wide');const ch=[...fig.children].reduce((t,c)=>t+c.getBoundingClientRect().height,0);if(ch<fig.clientHeight*0.55){pg.classList.add('wide');if(run(pg,side,mo)<13)pg.classList.remove('wide');}}
+ run(pg,side,mo);}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('beforeprint',fit);})();<\/script></body></html>`;
+}
 function craPrint(html){ if(!html) return;
   const w=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');
   if(w) w.addEventListener('load',()=>setTimeout(()=>w.print(),300));
@@ -2543,6 +2580,7 @@ function craTemplate(code){
   if(w) w.addEventListener('load',()=>setTimeout(()=>w.print(),300));
 }
 document.addEventListener('click',e=>{
+  const an=e.target.closest('button.tplbtn[data-an]'); if(an){ craPrint(craAnchorHtml(an.dataset.an)); return; }
   const x=e.target.closest('button.tplbtn[data-ex]'); if(x){ craPrint(craExemplarHtml(x.dataset.ex)); return; }
   const t=e.target.closest('button.tplbtn[data-tpl]'); if(t){ craTemplate(t.dataset.tpl); return; }
   const l=e.target.closest('.cravis button.lk'); if(l) openLesson(l.dataset.id);
@@ -5249,7 +5287,7 @@ const HELP=[
    `${T('By lesson')} Every lesson with its TEKS: ● fully covered, ○ partially covered. Each lesson shows when it is on the IPC. A <b>TIG ↗</b> button opens the teacher version of the lesson from the weekly IPC (Q1–Q3; district Google sign-in required).`,
    `${T('By standard')} Pick a TEKS. The checkboxes above the standards narrow the list: readiness only, taught in this course, tested on STAAR, tested with a tech-enhanced item (any item type other than multiple choice), or taught in a quarter. You get the student expectation, readiness or supporting, vertical alignment, released STAAR items, and every lesson that teaches it, with its dates. Each standard opens as a short outline with every section collapsed; click a section title to open it, or <b>Expand all</b>. While you work in By standard on that standard, the sections you opened stay open; each time you come back to By standard from another view, it starts collapsed again. An expanded released item turns green. <b>To clear everything, click the selected standard again.</b>`,
    `${T('STAAR performance')} Statewide percent correct on each released item, sortable, with Dallas ISD percent correct in purple (Grade 6 and Grade 8: 2026; Algebra I: 2025 and 2026). Filter to readiness standards, items under 50%, items where Dallas ISD scored below Texas, 1-point, 2-point, tech-enhanced or multiple choice items, or standards taught in a quarter (Q1–Q4). For 2-point items, choose whether the table shows full credit, half credit, or full or half credit; each 2-point item under ${T('By standard')} also has a full / half / no credit breakdown with the average points earned. For Geometry and Algebra II, which have no STAAR EOC, this view is called ${T('Example items')} and shows the Dallas ISD ACP Example items (2025-26) by TEKS. With a standard selected, <b>Vertical performance</b> at the top shows how students do on that concept across grade bands: every related released item from Grade 6 through Algebra I (same lead4ward scaffold clusters), the Texas and Dallas ISD average for each band, where the steepest drop is, and the hardest related standards. Hover a dot to see the item; click a code to re-center on it. Below the cards, <b>Items across grade bands</b> lines up the released items for each band (hardest first, the selected standard's items first, or tech-enhanced only); open one to see the item. The same view is the <b>Performance across grade bands</b> section in ${T('By standard')}.`,
-   `${T('Teaching moves')} For every TEKS from Grade 6 through Algebra I: common misconceptions, what concrete–representational–abstract looks like (with a drawn diagram, a worked example, and a printable student template with an exemplar), assessing and advancing questions for Tiers 1, 2, and 3, and student sentence stems. It opens on the standard you picked; the list on the left shows only the standards in the course chosen at the top, and a Builds on / Leads to line shows the vertical connections. Print any standard as a reference sheet. <b>These are suggestions only, not a complete list, and not for evaluating teachers.</b>`,
+   `${T('Teaching moves')} For every TEKS from Grade 6 through Algebra I: common misconceptions, what concrete–representational–abstract looks like (with a drawn diagram, a worked example, and a printable student template with an exemplar, an anchor chart, and an anchor chart), assessing and advancing questions for Tiers 1, 2, and 3, and student sentence stems. It opens on the standard you picked; the list on the left shows only the standards in the course chosen at the top, and a Builds on / Leads to line shows the vertical connections. Print any standard as a reference sheet. <b>These are suggestions only, not a complete list, and not for evaluating teachers.</b>`,
    `${T('Full grid')} The whole grid: lessons down the side, TEKS across the top.`,
    `<b>Hide key</b> and <b>Hide labels</b> at the bottom of the menu give the page more room. Both are remembered on this device.`,
    `<b>Academic vocabulary</b> sits under each standard: words new to the grade and words students already know (★ = used on STAAR). ${T('By lesson')} lists each lesson's new words, and the ${T('Calendar')} can show them too.`,
@@ -5322,7 +5360,7 @@ const HELP=[
    `<b>Look-fors at a glance</b> (yellow box): what you might see, what students and the teacher might say, and a sign that students are stuck. Start here on a walk.`,
    `<b>Common misconceptions</b>: what students think, why, and one move to try. Listen for these in student talk and look for them in student work.`,
    `<b>Concrete → Representational → Abstract</b>: possible tools and models for each stage, and what connected student work can look like.`,
-   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation. <b>Print exemplar</b> shows one possible completed page.`,
+   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation. <b>Print exemplar</b> shows one possible completed page. <b>Print anchor chart</b> makes a one-page classroom poster with the model, steps, an example and sentence stems, a model to build the chart with students.`,
    `<b>Probing questions</b>: assessing questions find out what a student is thinking; advancing questions move the student forward. Tier 2 and Tier 3 rows offer smaller steps and more support.`,
    `<b>Sentence stems</b>: copy them onto an anchor chart or the student page with the <b>Copy sentence stems</b> button.`,
    `Use <b>Print this standard</b> to bring a reference sheet to a PLC.`],
@@ -5336,7 +5374,7 @@ const HELP=[
    `Plan the path: which concrete tool, which representation, and when students move to the equation.`,
    `On a walk, look at student work. Can you see the representation, and the connection to the symbols?`],
   look:['Concrete: manipulatives such as two-color counters or algebra tiles, used with purpose.','Representational: drawings and models (tape diagrams, double number lines, area models) that students make, not only see.','Abstract: equations and expressions students connect back to the model.'],
-  soon:'For CRA ideas for one standard, open the standard in '+T('Teaching moves')+': tools and models for each stage, a drawn diagram, a worked example and a printable student template. Those ideas are suggestions only, not a complete list.',
+  soon:'For CRA ideas for one standard, open the standard in '+T('Teaching moves')+': tools and models for each stage, a drawn diagram, a worked example, a printable student template and an anchor chart. Those ideas are suggestions only, not a complete list.',
   try:[['std','Open a sample standard']]}
 ];
 function helpTry(a){
