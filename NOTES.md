@@ -56,3 +56,7 @@ Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `
 **Across grades (By standard):** `python3 ladder.py index.html carnegie` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
 
 **CRA diagrams:** `python3 cra_vis.py index.html g6` (last step) adds, under Concrete / Representational / Abstract in Teaching moves, a diagram drawn in code (SVG, no publisher content), a worked example and a printable student template. Diagram types: `cra/cra_lib.js`; content: `cra/cra_<grade>.js` (Grade 6 TEKS so far, used in 6th Grade Advanced). Fractions are always stacked.
+
+## IPC revisions
+
+- Dec 4, 2026: 7th Advanced Q3 re-paced from the revised "26-27 Q3 7th Adv Math" IPC (Jackie Malone, edited Dec 3). `python3 ipc_updates/update_a7_q3.py index.html` replaces the Q3 weeks in `COURSES.a7` (calendar and pacing); other quarters are untouched. M3.T3.L3 Roller Rink Rockin' is no longer paced in Q3.
