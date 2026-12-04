@@ -60,3 +60,9 @@ Item cards: `python3 item_taught.py index.html` (after `perf_focus.py`, before `
 ## IPC revisions
 
 - Dec 4, 2026: 7th Advanced Q3 re-paced from the revised "26-27 Q3 7th Adv Math" IPC (Jackie Malone, edited Dec 3). `python3 ipc_updates/update_a7_q3.py index.html` replaces the Q3 weeks in `COURSES.a7` (calendar and pacing); other quarters are untouched. M3.T3.L3 Roller Rink Rockin' is no longer paced in Q3.
+
+## District SMC results (coordinator only)
+
+`smc/smc_data.json` holds district-level SMC item results (SchoolCity item analysis, as annotated in the department's SMC folder): per course, per administration, each item's TEKS, % correct and the most-chosen wrong answers with their likely reasons. No item content is stored; each administration links to its annotated PDF on Drive (district sign-in). By standard shows them in **District SMC results**, after STAAR performance.
+
+To add SMC2: export each annotated PDF to text (`pdftotext -layout`), add its file and Drive id to `FORMS` in `smc/make_smc_data.py` with admin `SMC2`, run it, then `python3 smc/smc_vis.py index.html smc/smc_data.json` (re-runnable; it replaces its own block). Run it again after any rebuild from a base file.
